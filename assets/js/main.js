@@ -540,6 +540,25 @@
 	// Active menu state (current page + current section when available).
 	var $menu = $('#menu');
 	if ($menu.length > 0) {
+		$menu.on('click', '.menu-dropdown-toggle', function (e) {
+			e.preventDefault();
+			e.stopPropagation();
+
+			var $btn = $(this);
+			var $item = $btn.closest('.menu-has-dropdown');
+			var isOpen = $item.toggleClass('is-open').hasClass('is-open');
+
+			$btn.attr('aria-expanded', isOpen ? 'true' : 'false');
+			$item.children('.menu-submenu').attr('aria-hidden', isOpen ? 'false' : 'true');
+
+			if (isOpen) {
+				var $siblings = $item.siblings('.menu-has-dropdown');
+				$siblings.removeClass('is-open');
+				$siblings.find('.menu-dropdown-toggle').attr('aria-expanded', 'false');
+				$siblings.children('.menu-submenu').attr('aria-hidden', 'true');
+			}
+		});
+
 		var currentPath = normalizePath(window.location.pathname);
 		var $menuLinks = $menu.find('a[href]');
 		var $pageLinks = $();
